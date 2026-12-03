@@ -15,7 +15,7 @@ public class PersonService {
 
     private final PersonDAO personDAO;
 
-    public PersonService(PersonDAO personDAO) {
+    public PersonService() {
         this.personDAO = new PersonDAO();
     }
 

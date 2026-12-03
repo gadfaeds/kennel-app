@@ -18,8 +18,8 @@ public class AdoptionService {
 
     private final AdoptionRequestDAO requestDAO;
 
-    public AdoptionService(AdoptionRequestDAO requestDAO) {
-        this.requestDAO = requestDAO;
+    public AdoptionService() {
+        this.requestDAO = new AdoptionRequestDAO();
     }
 
     public List<AdoptionRequest> getAllRequests() throws SQLException {
@@ -55,7 +55,7 @@ public class AdoptionService {
         return requestDAO.getAdoptionReportByStatus(statusFilter);
     }
 
-    public int approveRequest(int requestId, int reviewedByPersonId, LocalDate reviewDate) throws Exception {
+    public int approveAdoption(int requestId, int reviewedByPersonId, LocalDate reviewDate) throws Exception {
         if (reviewDate == null) {
             throw new IllegalArgumentException("Se requiere la fecha de revisión/adopción.");
         }
