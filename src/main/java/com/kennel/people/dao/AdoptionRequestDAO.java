@@ -200,6 +200,19 @@ public class AdoptionRequestDAO {
         }
     }
 
+    public void markDogAdopted(Connection conn, int dogId, int adopterPersonId, LocalDate adoptionDate) throws SQLException {
+        String sql = "UPDATE Dogs SET date_adopted = ?, person_id = ? WHERE dog_id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setDate(1, Date.valueOf(adoptionDate));
+            ps.setInt(2, adopterPersonId);
+            ps.setInt(3, dogId);
+            int updated = ps.executeUpdate();
+            if (updated == 0) {
+                throw new SQLException("No se pudo actualizar la fecha de adopción para el ID del perro: " + dogId);
+            }
+        }
+    }
+
     public int rejectOtherPendingRequestsForDog(Connection conn, int dogId, int approvedRequestId,
                                                 int reviewedBy, LocalDate reviewDate) throws SQLException {
         String sql = "UPDATE Adoption_Requests " +
