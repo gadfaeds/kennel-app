@@ -21,8 +21,8 @@ public class MainFrame extends JFrame {
 
         JTabbedPane tabs = new JTabbedPane();
         tabs.addTab("Dogs", loadModule("com.kennel.dogs.DogsModulePanel"));
-        tabs.addTab("Stays and payments", loadModule("com.kennel.stays.StaysModulePanel"));
-        tabs.addTab("People and adoptions", loadModule("com.kennel.people.PeopleModulePanel"));
+        tabs.addTab("Stays and payments", loadModule("com.kennel.stays.ui.StaysModulePanel"));
+        tabs.addTab("People and adoptions", loadModule("com.kennel.people.ui.PeopleModulePanel"));
 
         add(tabs, BorderLayout.CENTER);
         setSize(1200, 750);

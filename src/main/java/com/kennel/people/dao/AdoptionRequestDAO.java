@@ -253,17 +253,19 @@ public class AdoptionRequestDAO {
                 ps.setString(1, statusFilter);
             }
             try (ResultSet rs = ps.executeQuery()){
-                Date reqDate = rs.getDate("request_date");
-                Date revDate = rs.getDate("review_date");
-                rows.add(new AdoptionReportRow(
-                        rs.getInt("request_id"),
-                        rs.getString("dog_name"),
-                        rs.getString("applicant_name"),
-                        reqDate != null ? reqDate.toLocalDate() : null,
-                        rs.getString("request_status"),
-                        rs.getString("reviewer_name"),
-                        revDate != null ? revDate.toLocalDate() : null
-                ));
+            while (rs.next()) {
+                    Date reqDate = rs.getDate("request_date");
+                    Date revDate = rs.getDate("review_date");
+                    rows.add(new AdoptionReportRow(
+                            rs.getInt("request_id"),
+                            rs.getString("dog_name"),
+                            rs.getString("applicant_name"),
+                            reqDate != null ? reqDate.toLocalDate() : null,
+                            rs.getString("request_status"),
+                            rs.getString("reviewer_name"),
+                            revDate != null ? revDate.toLocalDate() : null
+                    ));
+            }
             }
         }
         return  rows;
